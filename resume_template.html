@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{{ name }} - {{ title }} Resume</title>
+  
+  <!-- Modern Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <!-- Lora for elegant headers, Inter for super readable body -->
+  <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,550;0,600;0,700;1,400&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  
+  <!-- FontAwesome for Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <style>
+    /* ==========================================
+       1. EDITORIAL PURE MONOCHROME DESIGN SYSTEM
+       ========================================== */
+    :root {
+      /* Charcoal & Silver/Off-White (Default Dark) */
+      --bg-primary: #0c0c0e;      /* Deep rich charcoal background */
+      --bg-secondary: #16161a;    /* Slightly lighter obsidian card background */
+      --text-primary: #f4f4f5;    /* Soft off-white text */
+      --text-secondary: #d4d4d8;  /* Muted silver-gray secondary text */
+      --text-muted: #71717a;     /* Slate-gray muted text */
+      --accent-color: #f4f4f5;    /* Clean off-white/silver accent */
+      --border-color: #27272a;    /* Zinc 800 border */
+      --shadow: 0 4px 20px rgba(0, 0, 0, 0.6);
+    }
+
+    [data-theme="light"] {
+      /* Studio White & Dark Charcoal Light Mode */
+      --bg-primary: #fafafa;      /* Clean minimalist studio white */
+      --bg-secondary: #ffffff;    /* Pure white card background */
+      --text-primary: #18181b;    /* Rich dark charcoal text */
+      --text-secondary: #3f3f46;  /* Slate zinc-700 secondary text */
+      --text-muted: #71717a;     /* Zinc-500 muted text */
+      --accent-color: #18181b;    /* Deep charcoal accent for highlights */
+      --border-color: #e4e4e7;    /* Zinc 200 border */
+      --shadow: 0 4px 20px rgba(24, 24, 27, 0.04);
+    }
+
+    /* ==========================================
+       2. BASE STYLES
+       ========================================== */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+      line-height: 1.6;
+      font-size: 15px;
+      -webkit-font-smoothing: antialiased;
+      padding-bottom: 80px;
+      transition: background-color 0.3s, color 0.3s;
+    }
+
+    h1, h2, h3, h4 {
+      font-family: 'Lora', Georgia, serif;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    a {
+      color: var(--accent-color);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      transition: color 0.2s;
+    }
+    a:hover {
+      opacity: 0.8;
+    }
+
+    /* ==========================================
+       3. LAYOUT CONTAINER
+       ========================================== */
+    .container {
+      max-width: 820px; /* Standard single-column width */
+      margin: 50px auto;
+      padding: 0 30px;
+    }
+
+    .controls {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 40px;
+      border-bottom: 1px solid var(--border-color);
+      padding-bottom: 15px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 16px;
+      border-radius: 4px;
+      font-weight: 550;
+      font-size: 13px;
+      cursor: pointer;
+      border: 1px solid var(--border-color);
+      background-color: var(--bg-secondary);
+      color: var(--text-secondary);
+      transition: all 0.2s ease;
+    }
+
+    .btn:hover {
+      background-color: var(--border-color);
+      color: var(--text-primary);
+    }
+
+    .btn-primary {
+      background-color: var(--text-primary);
+      color: var(--bg-primary);
+      border: 1px solid var(--text-primary);
+    }
+    .btn-primary:hover {
+      background-color: var(--accent-color);
+      border-color: var(--accent-color);
+      color: var(--bg-primary);
+    }
+
+    /* ==========================================
+       4. RESUME WRAPPER
+       ========================================== */
+    .resume-wrapper {
+      background-color: var(--bg-secondary);
+      border: 1px solid var(--border-color);
+      border-radius: 4px;
+      box-shadow: var(--shadow);
+      padding: 60px;
+    }
+
+    /* ==========================================
+       5. HEADER
+       ========================================== */
+    .profile-header {
+      text-align: center;
+      border-bottom: 2px double var(--border-color);
+      padding-bottom: 30px;
+      margin-bottom: 35px;
+    }
+
+    .profile-name {
+      font-size: 42px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      margin-bottom: 8px;
+    }
+
+    .profile-title {
+      font-size: 15px;
+      font-weight: 400;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--text-muted);
+      margin-bottom: 18px;
+    }
+
+    .contact-row {
+      display: flex;
+      justify-content: center;
+      gap: 24px;
+      flex-wrap: wrap;
+      font-size: 13.5px;
+      color: var(--text-secondary);
+    }
+
+    .contact-item {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .contact-item i {
+      color: var(--text-muted);
+      font-size: 12px;
+    }
+
+    .summary-text {
+      margin-top: 25px;
+      font-size: 15px;
+      color: var(--text-secondary);
+      font-style: italic;
+      max-width: 700px;
+      margin-left: auto;
+      margin-right: auto;
+      line-height: 1.7;
+    }
+
+    /* ==========================================
+       6. SECTION HEADINGS
+       ========================================== */
+    .section-title {
+      font-size: 18px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-top: 40px;
+      margin-bottom: 20px;
+      border-bottom: 2px solid var(--accent-color);
+      padding-bottom: 4px;
+    }
+
+    /* ==========================================
+       7. TIMELINE & ROLE STYLES
+       ========================================== */
+    .role-block {
+      margin-bottom: 28px;
+    }
+
+    .role-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 8px;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .role-title {
+      font-family: 'Lora', Georgia, serif;
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .role-company {
+      font-style: italic;
+      color: var(--accent-color);
+      font-weight: 500;
+    }
+
+    .role-dates {
+      font-size: 13px;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    .bullet-list {
+      list-style-type: none;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .bullet-list li {
+      position: relative;
+      padding-left: 16px;
+      color: var(--text-secondary);
+      font-size: 14.5px;
+      max-height: 200px;
+      overflow: hidden;
+      transition: color 0.2s ease, opacity 0.2s ease, max-height 0.3s ease, margin 0.3s ease, padding 0.3s ease;
+    }
+
+    body[data-view="skim"] .bullet-list li.details-only {
+      max-height: 0;
+      opacity: 0;
+      margin: 0 !important;
+      padding-top: 0 !important;
+      padding-bottom: 0 !important;
+      pointer-events: none;
+    }
+
+    body[data-view="skim"] .bullet-list li.details-only::before {
+      display: none;
+    }
+
+    .bullet-list li::before {
+      content: "—"; /* Elegant em-dash bullet */
+      position: absolute;
+      left: 0;
+      top: 0;
+      color: var(--accent-color);
+    }
+
+    /* ==========================================
+       8. SKILLS SECTION
+       ========================================== */
+    .skills-block {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px 30px;
+    }
+
+    .skill-cat {
+      font-size: 14px;
+    }
+
+    .skill-cat-title {
+      font-weight: 600;
+      color: var(--text-primary);
+      margin-bottom: 4px;
+    }
+
+    .skill-cat-vals {
+      color: var(--text-secondary);
+    }
+
+    /* ==========================================
+       9. RESPONSIVE & PRINT STYLES
+       ========================================== */
+    @media (max-width: 700px) {
+      .resume-wrapper {
+        padding: 30px 20px;
+      }
+      .role-header {
+        flex-direction: column;
+        gap: 2px;
+      }
+      .skills-block {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media print {
+      @page {
+        margin: 1.2cm 1.4cm; /* Hides browser default header/footer and sets clean page margins */
+      }
+      body {
+        background-color: #ffffff !important;
+        color: #000000 !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        font-size: 12.5px !important;
+        line-height: 1.4 !important;
+      }
+      .container {
+        max-width: 100% !important;
+        margin: 0 !important;
+        padding: 0 !important;
+      }
+      .controls {
+        display: none !important;
+      }
+      .resume-wrapper {
+        border: none !important;
+        box-shadow: none !important;
+        padding: 0 !important;
+      }
+      .profile-header {
+        padding-bottom: 12px !important;
+        margin-bottom: 16px !important;
+      }
+      .summary-text {
+        margin-top: 10px !important;
+      }
+      .section-title {
+        margin-top: 18px !important;
+        margin-bottom: 8px !important;
+        page-break-after: avoid;
+        break-after: avoid;
+      }
+      .role-block {
+        margin-bottom: 12px !important;
+        page-break-inside: auto;
+      }
+      .role-header {
+        page-break-after: avoid;
+        break-after: avoid;
+      }
+      .bullet-list {
+        gap: 2px !important;
+      }
+      .bullet-list li {
+        margin-bottom: 2px !important;
+        page-break-inside: avoid;
+        break-inside: avoid;
+      }
+    }
+  </style>
+</head>
+<body data-theme="light" data-view="deep">
+
+  <div class="container">
+    
+    <!-- Controls -->
+    <div class="controls">
+      <div>
+        <button class="btn theme-toggle" id="themeToggle" aria-label="Toggle dark/light theme" style="margin-right: 8px;">
+          <i class="fa-solid fa-moon"></i>
+          <span>Dark Mode</span>
+        </button>
+        <button class="btn" id="viewToggle" aria-label="Toggle Skim/Deep Dive view">
+          <i class="fa-solid fa-compress"></i>
+          <span>Skim View</span>
+        </button>
+      </div>
+      <button class="btn btn-primary" onclick="window.print()">
+        <i class="fa-solid fa-print"></i>
+        <span>Print or Save PDF</span>
+      </button>
+    </div>
+
+    <!-- Paper Sheet Wrapper -->
+    <div class="resume-wrapper">
+      
+      <!-- Header -->
+      <header class="profile-header">
+        <h1 class="profile-name">{{ name }}</h1>
+        <div class="profile-title">{{ title }}</div>
+        
+        <div class="contact-row">
+          <div class="contact-item">
+            <i class="fa-solid fa-envelope"></i>
+            <span>{{ email }}</span>
+          </div>
+          <div class="contact-item">
+            <i class="fa-solid fa-phone"></i>
+            <span>{{ phone }}</span>
+          </div>
+          <div class="contact-item">
+            <i class="fa-solid fa-location-dot"></i>
+            <span>{{ location }}</span>
+          </div>
+        </div>
+
+        <p class="summary-text">
+          {{ summary }}
+        </p>
+      </header>
+
+      <!-- Professional Experience -->
+      <section>
+        <h2 class="section-title">Professional Experience</h2>
+        {{ experience_html }}
+      </section>
+
+      <!-- Core Skills -->
+      <section>
+        <h2 class="section-title">Core Skills</h2>
+        <div class="skills-block">
+          {{ skills_html }}
+        </div>
+      </section>
+
+      <!-- Education -->
+      <section style="margin-bottom: 10px;">
+        <h2 class="section-title">Education</h2>
+        {{ education_html }}
+      </section>
+
+    </div>
+  </div>
+
+  <!-- JavaScript Theme & View Toggle -->
+  <script>
+    const themeToggle = document.getElementById('themeToggle');
+    const body = document.body;
+    const themeIcon = themeToggle.querySelector('i');
+    const themeText = themeToggle.querySelector('span');
+
+    themeToggle.addEventListener('click', () => {
+      const currentTheme = body.getAttribute('data-theme') || 'dark';
+      if (currentTheme === 'dark') {
+        body.setAttribute('data-theme', 'light');
+        themeIcon.className = 'fa-solid fa-moon';
+        themeText.textContent = 'Dark Mode';
+      } else {
+        body.setAttribute('data-theme', 'dark');
+        themeIcon.className = 'fa-solid fa-sun';
+        themeText.textContent = 'Light Mode';
+      }
+    });
+
+    // View Toggle (Skim vs. Deep Dive)
+    const viewToggle = document.getElementById('viewToggle');
+    const viewIcon = viewToggle.querySelector('i');
+    const viewText = viewToggle.querySelector('span');
+
+    viewToggle.addEventListener('click', () => {
+      const currentView = body.getAttribute('data-view') || 'deep';
+      if (currentView === 'deep') {
+        body.setAttribute('data-view', 'skim');
+        viewIcon.className = 'fa-solid fa-expand';
+        viewText.textContent = 'Deep Dive View';
+      } else {
+        body.setAttribute('data-view', 'deep');
+        viewIcon.className = 'fa-solid fa-compress';
+        viewText.textContent = 'Skim View';
+      }
+    });
+  </script>
+</body>
+</html>

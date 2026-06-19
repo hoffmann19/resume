@@ -24,22 +24,27 @@ Your resume is hosted live on the web at:
 
 ### 1. Locally Editing Content
 1. Open the project folder `/Users/hoffmann19/resume` in your editor (e.g., VS Code).
-2. Edit **`resume.html`** directly to update bullet points, dates, or skills.
+2. Edit **`resume.md`** directly. You can update your contact info in the front matter block at the top, or update bullet points, roles, and skills using standard markdown formatting in the body.
+   - For bullets that you only want to display in the **Deep Dive** view, prefix them with `[deep] ` (e.g. `- [deep] Champion the adoption...`).
 3. Save the file.
 
-### 2. Pushing Updates Live
-When you make an edit to `resume.html`, copy it to `index.html` (the landing page served by GitHub) and push it to GitHub using these terminal commands:
-```bash
-# Copy local changes to the landing page
-cp resume.html index.html
+### 2. Building and Pushing Updates Live
+You have two ways to compile your changes into the HTML files:
 
-# Stage and commit your changes
-git add resume.html index.html
-git commit -m "Update resume details"
+* **Automatic Commit Hook (Recommended)**:
+  You don't need to manually build! When you run a Git commit, the pre-commit hook automatically runs `build.py` to compile `resume.md` into `resume.html` and `index.html`, stages the compiled files, and commits everything together.
+  ```bash
+  git add resume.md
+  git commit -m "Update experience details"
+  git push
+  ```
 
-# Push live to your GitHub Pages website
-git push
-```
+* **Manually Running the Build Script**:
+  If you want to compile and preview your HTML files locally without making a Git commit, run:
+  ```bash
+  python3 build.py
+  ```
+  Then open `resume.html` in your browser (or refresh) to preview.
 
 ### 3. Printing/Saving as PDF
 1. Open the website or local `resume.html` in your browser.
