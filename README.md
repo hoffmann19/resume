@@ -14,7 +14,6 @@ Your resume is hosted live on the web at:
   * Contains a **Light/Dark Mode** switcher.
   * Contains a **Skim View / Deep Dive** toggle that collapses tactical bullets to show an executive-level summary.
   * Masked email and phone number to protect against scraper bots.
-* **`original_resume.html`**: The original two-column layout with the indigo/teal color palette.
 * **`resume_terminal.html`**: A fun alternative layout featuring a retro command-line console where recruiters can type active commands (like `help`, `experience`, `skills`) to interact with your resume.
 * **`.gitignore`**: Excludes system files (like `.DS_Store`) from Git tracking.
 
