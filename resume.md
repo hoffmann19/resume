@@ -12,11 +12,13 @@ summary: >
 
 ## Director, Analytics Business Partner — Colibri Group
 **2025 – Present**
-- Partner with executives across 3 business units to execute analytics strategies, enhancing strategic decision-making and operational efficiency.
+- Partner with executives across 3 business units ($230M annual revenue) to execute analytics strategies, enhancing strategic decision-making and operational efficiency.
 - Hire, develop, and mentor a high-performing team of senior analysts and data scientists, optimizing workflows to achieve a 3x turnaround time improvement.
 - [deep] Champion the adoption of AI-driven workflows (including Claude Code), compressing month-long analytical projects into days.
 - Deploy predictive models and ML-based promotion forecasting to isolate business drivers, allowing business units to project future promotional impacts.
-- Collaborate with data engineering to lead the migration of a legacy data warehouse to Amazon Redshift, unlocking faster query speeds and self-service BI.
+- Architected and tested a recommendation engine for email marketing campaigns, driving a 4–10% lift in email revenue depending on the brand.
+- Spearheaded deep-dive membership segmentation and behavioral analysis to identify key churn drivers, establishing a targeted retention plan projected to save $500K in churned membership revenue over the next year.
+- Collaborate with data engineering to lead the migration of a legacy data warehouse to Amazon Redshift, accelerating query performance 5x, unifying cross-unit data assets, and laying the foundation for more advanced analytics.
 - [deep] Streamline analytics operations and automate manual tasks, freeing business users to focus on high-value revenue opportunities.
 
 ## Manager, Advanced Analytics — Colibri Group

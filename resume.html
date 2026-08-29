@@ -275,7 +275,7 @@
     }
 
     .bullet-list li::before {
-      content: "—"; /* Elegant em-dash bullet */
+      content: "•"; /* Classic clean bullet point */
       position: absolute;
       left: 0;
       top: 0;
@@ -323,12 +323,12 @@
 
     @media print {
       @page {
-        margin: 1.2cm 1.4cm; /* Hides browser default header/footer and sets clean page margins */
+        margin: 0; /* Setting page margin to 0 suppresses default browser header/footer text */
       }
       body {
         background-color: #ffffff !important;
         color: #000000 !important;
-        padding: 0 !important;
+        padding: 1.2cm 1.4cm !important;
         margin: 0 !important;
         font-size: 12.5px !important;
         line-height: 1.4 !important;
@@ -437,11 +437,13 @@
             <span class="role-dates">2025 – Present</span>
           </div>
           <ul class="bullet-list">
-            <li>Partner with executives across 3 business units to execute analytics strategies, enhancing strategic decision-making and operational efficiency.</li>
+            <li>Partner with executives across 3 business units ($230M annual revenue) to execute analytics strategies, enhancing strategic decision-making and operational efficiency.</li>
             <li>Hire, develop, and mentor a high-performing team of senior analysts and data scientists, optimizing workflows to achieve a 3x turnaround time improvement.</li>
             <li class="details-only">Champion the adoption of AI-driven workflows (including Claude Code), compressing month-long analytical projects into days.</li>
             <li>Deploy predictive models and ML-based promotion forecasting to isolate business drivers, allowing business units to project future promotional impacts.</li>
-            <li>Collaborate with data engineering to lead the migration of a legacy data warehouse to Amazon Redshift, unlocking faster query speeds and self-service BI.</li>
+            <li>Architected and tested a recommendation engine for email marketing campaigns, driving a 4–10% lift in email revenue depending on the brand.</li>
+            <li>Spearheaded deep-dive membership segmentation and behavioral analysis to identify key churn drivers, establishing a targeted retention plan projected to save $500K in churned membership revenue over the next year.</li>
+            <li>Collaborate with data engineering to lead the migration of a legacy data warehouse to Amazon Redshift, accelerating query performance 5x, unifying cross-unit data assets, and laying the foundation for more advanced analytics.</li>
             <li class="details-only">Streamline analytics operations and automate manual tasks, freeing business users to focus on high-value revenue opportunities.</li>
           </ul>
         </div>
