@@ -45,7 +45,7 @@ summary: >
 
 # Core Skills
 
-- **Programming Languages**: SQL, Python, R, Claude Code
+- **Programming & AI Tools**: SQL, Python, R, Claude Code, Claude Cowork, Antigravity
 - **BI & Data Visualization**: PowerBI, Tableau, Excel, Data Storytelling
 - **Modeling & Advanced Analytics**: Regression, Clustering, Forecasting, Machine Learning
 - **Operations & Engineering**: ELT/ETL, Alteryx, BigQuery, Redshift, Team Management, Coaching
