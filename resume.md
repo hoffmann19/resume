@@ -5,7 +5,7 @@ email: hoffmann19@gmail.com
 phone: Available upon request
 location: St. Louis, MO
 summary: >
-  Results-driven Analytics Director with 12+ years of experience leading advanced analytics teams, partnering with business units to drive data strategy, and building predictive models. Proven track record of scaling analytics operations, migrating legacy data systems, and translating complex data into actionable executive insights that drive revenue and operational efficiency.
+  Results-driven Analytics Director with 11+ years of experience leading advanced analytics teams, partnering with business units to drive data strategy, and building predictive models. Proven track record of scaling analytics operations, migrating legacy data systems, and translating complex data into actionable executive insights that drive revenue and operational efficiency.
 ---
 
 # Professional Experience
